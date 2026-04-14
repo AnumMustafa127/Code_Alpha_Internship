@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body>
+    <h1>Calculator</h1>
+    <div class="main">
+        <textarea name="" id="result" readonly placeholder="0"></textarea>
+        <div class="btns">
+            <button onclick="addNum('0')" class="nums" id="0">0</button>
+            <button onclick="addNum('1')" class="nums" id="1">1</button>
+            <button onclick="addNum('2')" class="nums" id="2">2</button>
+            <button onclick="addNum('3')" class="nums" id="3">3</button>
+            <button onclick="addNum('4')" class="nums" id="4">4</button>
+            <button onclick="addNum('5')" class="nums" id="5">5</button>
+            <button onclick="addNum('6')" class="nums" id="6">6</button>
+            <button onclick="addNum('7')" class="nums" id="7">7</button>
+            <button onclick="addNum('8')" class="nums" id="8">8</button>
+            <button onclick="addNum('9')" class="nums" id="9">9</button>
+            <button onclick="Allclear()" class="nums" id="C">C</button>
+        </div>
+        <div class="btns" id="operation">
+            <button onclick="addOper('+')">+</button>
+            <button onclick="addOper('-')">-</button>
+            <button onclick="addOper('*')">*</button>
+            <button onclick="addOper('/')">/</button>
+        </div>
+        <button onclick="calculate()" id="calculate">=</button>
+    </div>
+</body>
+<script>
+
+    const r = document.getElementById('result')
+    function addNum(e) {
+        if (r.innerHTML === '0') {
+            r.innerHTML = e
+        }
+        else {
+            r.innerHTML = r.innerHTML + e
+        }
+    }
+    function addOper(e) {
+        if (r.innerHTML === '0') {
+            r.innerHTML = e
+        }
+        else {
+            r.innerHTML = r.innerHTML + e
+        }
+    }
+    function Allclear() {
+        r.innerHTML = '0';
+    }
+    function calculate() {
+        try {
+            r.innerHTML = eval(r.innerHTML)
+        } catch {
+            r.innerHTML = 'Error'
+        }
+    }
+</script>
+
+</html>
